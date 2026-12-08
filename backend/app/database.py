@@ -6,7 +6,7 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 engine = create_engine(
     "sqlite:///./rfq.db",
     connect_args={"check_same_thread": False},
-    echo=True,
+    echo=False,
 )
 
 
