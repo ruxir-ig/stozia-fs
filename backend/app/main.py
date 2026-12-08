@@ -12,7 +12,7 @@ seed_currencies()
 app = FastAPI(title="Stozia RFQ Quote Comparison")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",  # any local port, in case Vite moves off 5173
     allow_methods=["*"],
     allow_headers=["*"],
 )
