@@ -2,7 +2,7 @@
 
 A small full-stack app for procurement users: create an RFQ (request for quotation), add supplier quotes by hand or from a CSV file, and compare them in one table with the lowest total price highlighted.
 
-**Stack:** FastAPI, SQLAlchemy 2, SQLite (backend) · React with Vite (frontend)
+**Stack:** FastAPI, SQLAlchemy 2, SQLite (backend) · React with Vite and Tailwind CSS (frontend)
 
 ## Setup
 

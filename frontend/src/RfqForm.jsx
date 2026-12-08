@@ -28,34 +28,37 @@ export default function RfqForm({ onCreated, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="card">
-      <h2>New RFQ</h2>
-      {message && <p className="error">{message}</p>}
+    <form onSubmit={submit} className="card mx-auto max-w-2xl space-y-4">
+      <div>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">New RFQ</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Describe what you want suppliers to quote for.</p>
+      </div>
+      {message && <p className="alert-error">{message}</p>}
       <Field label="Item name *" error={errors.item_name}>
-        <input value={form.item_name} onChange={set("item_name")} required maxLength={200} />
+        <input className="input" value={form.item_name} onChange={set("item_name")} required maxLength={200} placeholder="e.g. M8 Hex Bolt" />
       </Field>
       <Field label="Material / specification *" error={errors.material}>
-        <input value={form.material} onChange={set("material")} required maxLength={200} />
+        <input className="input" value={form.material} onChange={set("material")} required maxLength={200} placeholder="e.g. Steel grade 8.8, zinc plated" />
       </Field>
-      <div className="row">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <Field label="Quantity *" error={errors.quantity}>
-          <input type="number" min="1" step="1" value={form.quantity} onChange={set("quantity")} required />
+          <input className="input" type="number" min="1" step="1" value={form.quantity} onChange={set("quantity")} required />
         </Field>
         <Field label="Unit" error={errors.unit}>
-          <select value={form.unit} onChange={set("unit")}>
+          <select className="input" value={form.unit} onChange={set("unit")}>
             <option value="pcs">pcs</option>
           </select>
         </Field>
         <Field label="Expected delivery *" error={errors.expected_date}>
-          <input type="date" min={today} value={form.expected_date} onChange={set("expected_date")} required />
+          <input className="input" type="date" min={today} value={form.expected_date} onChange={set("expected_date")} required />
         </Field>
       </div>
       <Field label="Notes" error={errors.notes}>
-        <textarea rows={3} maxLength={1000} value={form.notes} onChange={set("notes")} />
+        <textarea className="input" rows={3} maxLength={1000} value={form.notes} onChange={set("notes")} />
       </Field>
-      <div className="actions">
-        <button type="submit" disabled={saving}>{saving ? "Saving…" : "Create RFQ"}</button>
-        <button type="button" className="secondary" onClick={onCancel}>Cancel</button>
+      <div className="flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+        <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>
+        <button type="submit" className="btn" disabled={saving}>{saving ? "Saving…" : "Create RFQ"}</button>
       </div>
     </form>
   );
