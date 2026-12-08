@@ -1,0 +1,6 @@
+supplier_name,unit_price,currency_code,lead_time_days,payment_terms,remarks
+Tata Steel,4.75,INR,14,Net 30,
+,4.60,INR,21,Net 30,Missing supplier name
+Shenzhen Bolt Co,-1,USD,35,,Negative price
+Euro Fix GmbH,0.05,XYZ,28,,Unknown currency
+Kiran Industries,4.60,INR,ten,,Lead time is not a number

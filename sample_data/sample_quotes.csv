@@ -1,0 +1,6 @@
+supplier_name,unit_price,currency_code,lead_time_days,payment_terms,remarks
+Tata Steel,4.75,INR,14,Net 30,Price valid for 30 days
+Bharat Fasteners,4.60,INR,21,"50% advance, 50% on delivery",
+Shenzhen Bolt Co,0.05,USD,35,Letter of credit,Sea freight included
+Euro Fix GmbH,0.05,EUR,28,Net 45,
+Kiran Industries,4.60,INR,10,Net 15,Matches lowest offer
