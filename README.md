@@ -159,3 +159,7 @@ frontend/
   src/              # React components and API client
 sample_data/        # sample CSV files
 ```
+
+## AI usage
+
+AI was used to build this project.
