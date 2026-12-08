@@ -2,11 +2,11 @@
 
 A small full-stack app for procurement users: create an RFQ (request for quotation), add supplier quotes by hand or from a CSV file, and compare them in one table with the lowest total price highlighted.
 
-**Stack:** FastAPI, SQLAlchemy 2, SQLite (backend) · React with Vite and Tailwind CSS (frontend)
+**Stack:** FastAPI, SQLAlchemy 2, SQLite (backend) · React with Vite and Tailwind CSS, run with Bun (frontend)
 
 ## Setup
 
-**Requirements:** Python 3.12 or newer, Node.js 20.19 or newer.
+**Requirements:** Python 3.12 or newer, [Bun](https://bun.sh) 1.2 or newer. Node.js is not needed.
 
 ```bash
 git clone https://github.com/ruxir-ig/stozia-fs.git
@@ -31,11 +31,12 @@ Start uvicorn from inside `backend/`, because the database file `rfq.db` is crea
 
 ```bash
 cd frontend
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open http://localhost:5173.
+`frontend/bunfig.toml` makes `bun run` start Vite on the Bun runtime, so Node.js does not have to be installed.
 
 ## Using the app
 
@@ -157,6 +158,7 @@ backend/
   requirements.txt
 frontend/
   src/              # React components and API client
+  bunfig.toml       # run scripts on the Bun runtime
 sample_data/        # sample CSV files
 ```
 
