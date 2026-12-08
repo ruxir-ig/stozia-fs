@@ -30,14 +30,14 @@ export default function CsvImport({ rfqId, onImported }) {
     <section className="card space-y-4">
       <div>
         <h3 className="card-title">Import quotes from CSV</h3>
-        <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          Columns: <code className="text-slate-700 dark:text-slate-200">supplier_name, unit_price, currency_code, lead_time_days, payment_terms, remarks</code>.
+        <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">
+          Columns: <code className="font-mono text-neutral-300">supplier_name, unit_price, currency_code, lead_time_days, payment_terms, remarks</code>.
           The first four are required. If any row has a problem, nothing is imported.
         </p>
       </div>
-      <label className="block cursor-pointer rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-700 px-4 py-6 text-center transition hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/10">
-        <span className="block text-sm font-medium text-slate-700 dark:text-slate-200">{file ? file.name : "Choose a .csv file"}</span>
-        <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{file ? "Click to choose a different file" : "Click to browse"}</span>
+      <label className="block cursor-pointer rounded-md border border-dashed border-neutral-700 px-4 py-6 text-center transition hover:border-neutral-500 hover:bg-neutral-900/50">
+        <span className="block text-sm text-white">{file ? file.name : "Choose a .csv file"}</span>
+        <span className="mt-1 block text-xs text-neutral-500">{file ? "Click to choose a different file" : "Click to browse"}</span>
         <input
           key={inputKey}
           type="file"
@@ -50,18 +50,18 @@ export default function CsvImport({ rfqId, onImported }) {
       {result && <p className="alert-success">{result}</p>}
       {error && (
         <div className="alert-error space-y-2">
-          <p className="font-medium">{error.message}</p>
+          <p>{error.message}</p>
           {error.rows.length > 0 && (
-            <div className="overflow-x-auto rounded-md border border-rose-200 dark:border-rose-500/30 bg-white dark:bg-slate-900">
+            <div className="overflow-x-auto rounded-md border border-neutral-800 bg-black">
               <table className="min-w-full text-xs">
-                <thead className="bg-rose-50 dark:bg-rose-500/10 text-left text-rose-800 dark:text-rose-200">
-                  <tr><th className="px-3 py-2">Row</th><th className="px-3 py-2">Column</th><th className="px-3 py-2">Problem</th></tr>
+                <thead className="text-left text-neutral-500">
+                  <tr><th className="px-3 py-2 font-medium">Row</th><th className="px-3 py-2 font-medium">Column</th><th className="px-3 py-2 font-medium">Problem</th></tr>
                 </thead>
-                <tbody className="divide-y divide-rose-100 dark:divide-rose-500/20 text-slate-700 dark:text-slate-200">
+                <tbody className="divide-y divide-neutral-800 text-neutral-300">
                   {error.rows.map((r, i) => (
                     <tr key={i}>
-                      <td className="px-3 py-2 font-medium tabular-nums">{r.row}</td>
-                      <td className="px-3 py-2"><code>{r.field || "–"}</code></td>
+                      <td className="px-3 py-2 font-mono">{r.row}</td>
+                      <td className="px-3 py-2 font-mono">{r.field || "–"}</td>
                       <td className="px-3 py-2">{r.message}</td>
                     </tr>
                   ))}

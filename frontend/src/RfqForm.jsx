@@ -28,35 +28,37 @@ export default function RfqForm({ onCreated, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto max-w-2xl space-y-4">
-      <div>
-        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">New RFQ</h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Describe what you want suppliers to quote for.</p>
+    <form onSubmit={submit} className="mx-auto max-w-2xl overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950">
+      <div className="space-y-4 p-6">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight text-white">New RFQ</h2>
+          <p className="mt-1 text-sm text-neutral-400">Describe what you want suppliers to quote for.</p>
+        </div>
+        {message && <p className="alert-error">{message}</p>}
+        <Field label="Item name *" error={errors.item_name}>
+          <input className="input" value={form.item_name} onChange={set("item_name")} required maxLength={200} placeholder="M8 Hex Bolt" />
+        </Field>
+        <Field label="Material / specification *" error={errors.material}>
+          <input className="input" value={form.material} onChange={set("material")} required maxLength={200} placeholder="Steel grade 8.8, zinc plated" />
+        </Field>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <Field label="Quantity *" error={errors.quantity}>
+            <input className="input" type="number" min="1" step="1" value={form.quantity} onChange={set("quantity")} required />
+          </Field>
+          <Field label="Unit" error={errors.unit}>
+            <select className="input" value={form.unit} onChange={set("unit")}>
+              <option value="pcs">pcs</option>
+            </select>
+          </Field>
+          <Field label="Expected delivery *" error={errors.expected_date}>
+            <input className="input" type="date" min={today} value={form.expected_date} onChange={set("expected_date")} required />
+          </Field>
+        </div>
+        <Field label="Notes" error={errors.notes}>
+          <textarea className="input" rows={3} maxLength={1000} value={form.notes} onChange={set("notes")} />
+        </Field>
       </div>
-      {message && <p className="alert-error">{message}</p>}
-      <Field label="Item name *" error={errors.item_name}>
-        <input className="input" value={form.item_name} onChange={set("item_name")} required maxLength={200} placeholder="e.g. M8 Hex Bolt" />
-      </Field>
-      <Field label="Material / specification *" error={errors.material}>
-        <input className="input" value={form.material} onChange={set("material")} required maxLength={200} placeholder="e.g. Steel grade 8.8, zinc plated" />
-      </Field>
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <Field label="Quantity *" error={errors.quantity}>
-          <input className="input" type="number" min="1" step="1" value={form.quantity} onChange={set("quantity")} required />
-        </Field>
-        <Field label="Unit" error={errors.unit}>
-          <select className="input" value={form.unit} onChange={set("unit")}>
-            <option value="pcs">pcs</option>
-          </select>
-        </Field>
-        <Field label="Expected delivery *" error={errors.expected_date}>
-          <input className="input" type="date" min={today} value={form.expected_date} onChange={set("expected_date")} required />
-        </Field>
-      </div>
-      <Field label="Notes" error={errors.notes}>
-        <textarea className="input" rows={3} maxLength={1000} value={form.notes} onChange={set("notes")} />
-      </Field>
-      <div className="flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+      <div className="flex justify-end gap-2 border-t border-neutral-800 bg-black/40 px-6 py-3">
         <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>
         <button type="submit" className="btn" disabled={saving}>{saving ? "Saving…" : "Create RFQ"}</button>
       </div>

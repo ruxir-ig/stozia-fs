@@ -53,7 +53,7 @@ export default function QuoteForm({ rfqId, currencies, onAdded }) {
         </Field>
       </div>
       <Field label="Payment terms" error={errors.payment_terms}>
-        <input className="input" value={form.payment_terms} onChange={set("payment_terms")} maxLength={200} placeholder="e.g. Net 30" />
+        <input className="input" value={form.payment_terms} onChange={set("payment_terms")} maxLength={200} placeholder="Net 30" />
       </Field>
       <Field label="Remarks" error={errors.remarks}>
         <textarea className="input" rows={2} maxLength={1000} value={form.remarks} onChange={set("remarks")} />

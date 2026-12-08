@@ -13,44 +13,39 @@ export default function App() {
   useEffect(() => { loadRfqs(); }, []);
 
   return (
-    <div className="grid min-h-screen grid-cols-1 md:grid-cols-[280px_minmax(0,1fr)]">
-      <aside className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 md:border-r md:border-b-0">
-        <div className="mb-5 flex items-center gap-2.5">
-          <div className="grid size-9 place-items-center rounded-lg bg-indigo-600 text-sm font-bold text-white">Q</div>
-          <div>
-            <h1 className="text-base leading-tight font-semibold text-slate-900 dark:text-white">Quote Compare</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Requests for quotation</p>
-          </div>
+    <div className="grid min-h-screen grid-cols-1 md:grid-cols-[264px_minmax(0,1fr)]">
+      <aside className="border-b border-neutral-800 p-4 md:border-r md:border-b-0">
+        <div className="mb-5 flex items-center gap-2.5 px-1">
+          <div className="grid size-7 place-items-center rounded-md bg-white text-xs font-bold text-black">Q</div>
+          <h1 className="text-sm font-semibold text-white">Quote Compare</h1>
         </div>
         <button className="btn w-full" onClick={() => { setShowForm(true); setSelectedId(null); }}>
-          + New RFQ
+          New RFQ
         </button>
         {error && <p className="alert-error mt-4">{error}</p>}
-        <ul className="mt-5 space-y-1">
+        <p className="mt-6 mb-2 px-2 text-xs font-medium text-neutral-500">Requests for quotation</p>
+        <ul className="space-y-0.5">
           {rfqs.map((r) => {
             const active = r.id === selectedId;
             return (
               <li key={r.id}>
                 <button
                   onClick={() => { setSelectedId(r.id); setShowForm(false); }}
-                  className={`w-full cursor-pointer rounded-lg px-3 py-2.5 text-left transition ${
-                    active ? "bg-indigo-50 dark:bg-indigo-500/15 ring-1 ring-indigo-200 dark:ring-indigo-500/40" : "hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className={`w-full cursor-pointer rounded-md px-2 py-2 text-left transition ${
+                    active ? "bg-neutral-900" : "hover:bg-neutral-900/60"
                   }`}
                 >
-                  <span className={`block truncate text-sm font-medium ${active ? "text-indigo-700 dark:text-indigo-300" : "text-slate-900 dark:text-white"}`}>
+                  <span className={`block truncate text-sm ${active ? "text-white" : "text-neutral-300"}`}>
                     {r.item_name}
                   </span>
-                  <span className="mt-0.5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    {r.quantity.toLocaleString("en-IN")} {r.unit}
-                    <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-slate-600 dark:text-slate-300">
-                      {r.quote_count} quote{r.quote_count === 1 ? "" : "s"}
-                    </span>
+                  <span className="mt-0.5 block text-xs text-neutral-500">
+                    {r.quantity.toLocaleString("en-IN")} {r.unit} · {r.quote_count} quote{r.quote_count === 1 ? "" : "s"}
                   </span>
                 </button>
               </li>
             );
           })}
-          {rfqs.length === 0 && <li className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No RFQs yet.</li>}
+          {rfqs.length === 0 && <li className="px-2 py-2 text-sm text-neutral-500">No RFQs yet.</li>}
         </ul>
       </aside>
       <main className="mx-auto w-full max-w-6xl p-4 sm:p-8">
@@ -64,10 +59,10 @@ export default function App() {
           <RfqDetail key={selectedId} rfqId={selectedId} onChanged={loadRfqs} />
         )}
         {!showForm && !selectedId && (
-          <div className="grid h-full min-h-[60vh] place-items-center rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-800 text-center">
+          <div className="grid h-full min-h-[60vh] place-items-center rounded-lg border border-dashed border-neutral-800 text-center">
             <div>
-              <p className="font-medium text-slate-700 dark:text-slate-200">No RFQ selected</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Select an RFQ on the left or create a new one.</p>
+              <p className="text-sm font-medium text-white">No RFQ selected</p>
+              <p className="mt-1 text-sm text-neutral-500">Select an RFQ on the left or create a new one.</p>
             </div>
           </div>
         )}

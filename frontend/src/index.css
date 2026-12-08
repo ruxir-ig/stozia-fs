@@ -1,45 +1,50 @@
 @import "tailwindcss";
 
-/* The app always uses the dark theme: index.html sets class="dark" on <html> */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Monochrome dark theme: black background, neutral greys, white accents */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
 
 @layer base {
-  html.dark {
+  html {
     color-scheme: dark; /* native date pickers, selects and scrollbars */
   }
   body {
-    @apply bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased;
+    @apply bg-black font-sans text-neutral-200 antialiased;
   }
 }
 
 /* Small building blocks reused across components */
 @layer components {
   .card {
-    @apply rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm;
+    @apply rounded-lg border border-neutral-800 bg-neutral-950 p-5;
   }
   .card-title {
-    @apply text-base font-semibold text-slate-900 dark:text-white;
+    @apply text-sm font-semibold text-white;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white shadow-xs
-      placeholder:text-slate-400 dark:placeholder:text-slate-500 transition
-      focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20
-      disabled:bg-slate-100 dark:disabled:bg-slate-800;
+    @apply h-9 w-full rounded-md border border-neutral-800 bg-black px-3 text-sm text-white transition
+      placeholder:text-neutral-600
+      hover:border-neutral-700 focus:border-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/10;
+  }
+  textarea.input {
+    @apply h-auto py-2;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium
-      text-white shadow-xs transition cursor-pointer
-      hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600
-      disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-white px-4 text-sm
+      font-medium text-black transition hover:bg-neutral-200
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
+      disabled:cursor-not-allowed disabled:bg-neutral-800 disabled:text-neutral-500;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm
-      font-medium text-slate-700 dark:text-slate-200 shadow-xs transition cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50;
+    @apply inline-flex h-9 cursor-pointer items-center justify-center rounded-md border border-neutral-800 bg-black px-4
+      text-sm font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900;
   }
   .alert-error {
-    @apply rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-300;
+    @apply rounded-md border border-red-900/60 bg-red-950/30 px-3 py-2 text-sm text-red-400;
   }
   .alert-success {
-    @apply rounded-lg border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-400;
+    @apply rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm text-neutral-200;
   }
 }
