@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+
+# Database
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Env
+.env
